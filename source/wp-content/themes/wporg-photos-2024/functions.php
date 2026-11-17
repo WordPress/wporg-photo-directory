@@ -235,7 +235,7 @@ function filter_photo_title( $post_title, $post_id ) {
 }
 
 /**
- * Adds current user's 6 most recent photo submissions above upload form.
+ * Adds current user's most recent photo submissions above upload form.
  *
  * @param string $content Existing content before the upload form.
  *
@@ -260,9 +260,9 @@ function output_user_recent_submissions( $content ) {
 <h2 class="wp-block-heading">$title</h2>
 <!-- /wp:heading -->
 
-<!-- wp:query {"queryId":0,"query":{"author":"$author","postType":"photo","perPage":"6"},"align":"wide","layout":{"type":"default"}} -->
-<div class="wp-block-query alignwide">
-	<!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:query {"queryId":0,"query":{"author":"$author","postType":"photo","perPage":"12"},"align":"wide","className":"wporg-recent-submissions","layout":{"type":"default"}} -->
+<div class="wp-block-query alignwide wporg-recent-submissions">
+	<!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"grid","columnCount":6}} -->
 		<!-- wp:wporg/link-wrapper {"className":"is-style-no-underline"} -->
 		<a class="wp-block-wporg-link-wrapper is-style-no-underline" href="">
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0"},"border":{"radius":"2px","style":"solid","width":"1px"}},"borderColor":"black-opacity-15"} -->

@@ -46,6 +46,39 @@
 	}
 }
 
+/* For recent submissions, show two rows plus a peek of the third, and scroll to reveal the rest. */
+.wporg-recent-submissions {
+	--columns: 6;
+	--gap: var(--wp--preset--spacing--20);
+
+	container-type: inline-size;
+
+	@media (max-width: 1100px) {
+		--columns: 5;
+	}
+
+	@media (max-width: 782px) {
+		--columns: 4;
+	}
+
+	@media (max-width: 600px) {
+		--columns: 3;
+	}
+
+	@media (max-width: 450px) {
+		--columns: 2;
+	}
+
+	.wp-block-post-template.is-layout-grid {
+		/* Each tile is a 4/3 image inside a 1px border. */
+		--row-height: calc(((100cqi - (var(--columns) - 1) * var(--gap)) / var(--columns) - 2px) * 3 / 4 + 2px);
+
+		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+		max-height: calc(2.3 * var(--row-height) + 1.5 * var(--gap));
+		overflow-y: auto;
+	}
+}
+
 #wporg-photo-upload {
 	--wp--custom--form--border--width: 1px;
 	--wp--custom--form--border--color: var(--wp--preset--color--charcoal-5);
