@@ -10,7 +10,7 @@
 		"@wordpress/scripts": "30.1.0"
 	},
 	"scripts": {
-		"setup:tools": "npm install && composer install && TEXTDOMAIN=wporg-photos composer exec update-configs",
+		"setup:tools": "TEXTDOMAIN=wporg-photos composer exec update-configs",
 		"setup:wp": "wp-env run cli bash env/setup.sh",
 		"build:theme": "npm run build --workspace=wporg-photos-2024",
 		"start:theme": "npm run start --workspace=wporg-photos-2024",

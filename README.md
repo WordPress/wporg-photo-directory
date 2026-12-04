@@ -12,10 +12,10 @@ The codebase and development environment for the WordPress.org Photo Directory.
 
 ### Setup
 
-1. Set up repo dependencies.
+1. Install repo dependencies and generate tool configs.
 
 	```bash
-	npm run setup:tools
+	npm install && composer install && npm run setup:tools
 	```
 
 1. Build the project.
