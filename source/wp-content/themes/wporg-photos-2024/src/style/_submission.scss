@@ -1,3 +1,23 @@
+/* Hide the pending submissions table until requested, using a link-styled toggle. */
+.wporg-submissions-pending__details {
+	> summary {
+		width: fit-content;
+		color: var(--wp--custom--link--color--text);
+		text-decoration: underline;
+
+		&:focus-visible {
+			outline: none;
+			border-radius: 2px;
+			box-shadow: 0 0 0 1.5px currentColor;
+		}
+	}
+
+	&:not([open]) .wporg-submissions-pending__hide,
+	&[open] .wporg-submissions-pending__show {
+		display: none;
+	}
+}
+
 .wp-block-table.wporg-submissions-pending__list {
 	thead {
 		border-bottom: none;
