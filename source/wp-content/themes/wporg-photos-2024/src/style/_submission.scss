@@ -46,16 +46,46 @@
 	}
 }
 
-/* For recent submissions, show two rows plus a peek of the third, and scroll to reveal the rest. */
-.wporg-recent-submissions {
-	--columns: 6;
-	--gap: var(--wp--preset--spacing--20);
+/* Show the upload form with the user's recent photos in a narrower column beside it. Everything else spans both columns. */
+.wporg-submit-page__content {
+	@media (min-width: 783px) {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		column-gap: var(--wp--preset--spacing--40);
+		align-items: start;
 
-	container-type: inline-size;
+		> * {
+			grid-column: 1 / -1;
+		}
 
-	@media (max-width: 1100px) {
-		--columns: 5;
+		> #wporg-photo-upload {
+			grid-column: 1;
+		}
+
+		> .wporg-recent-submissions-section {
+			grid-column: 2;
+		}
+
+		/* With no pending submissions above, the form has no top margin, so neither should the column beside it. */
+		> #wporg-photo-upload:first-child + .wporg-recent-submissions-section {
+			margin-top: 0;
+		}
 	}
+
+	> .wporg-recent-submissions-section {
+		margin-top: var(--wp--preset--spacing--40);
+	}
+}
+
+/* Line up the form and recent photos headings by removing the parent theme's heading margin and Frontend Uploader's heading padding. */
+:is(#wporg-photo-upload, .wporg-recent-submissions-section) h2 {
+	margin-top: 0;
+	padding-block: 0;
+}
+
+/* Two photos per row beside the form, and more per row once the recent photos move below it. */
+.wporg-recent-submissions {
+	--columns: 2;
 
 	@media (max-width: 782px) {
 		--columns: 4;
@@ -70,12 +100,7 @@
 	}
 
 	.wp-block-post-template.is-layout-grid {
-		/* Each tile is a 4/3 image inside a 1px border. */
-		--row-height: calc(((100cqi - (var(--columns) - 1) * var(--gap)) / var(--columns) - 2px) * 3 / 4 + 2px);
-
 		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-		max-height: calc(2.3 * var(--row-height) + 1.5 * var(--gap));
-		overflow-y: auto;
 	}
 }
 
@@ -89,10 +114,6 @@
 
 	&:not(:first-child) {
 		margin-top: var(--wp--preset--spacing--40);
-	}
-
-	h2 {
-		margin-top: unset;
 	}
 
 	.ugc-inner-wrapper > * {

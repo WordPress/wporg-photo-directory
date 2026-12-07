@@ -23,11 +23,11 @@ add_action( 'template_redirect', __NAMESPACE__ . '\redirect_term_archives' );
 add_action( 'template_redirect', __NAMESPACE__ . '\redirect_filters_page' );
 add_filter( 'the_title', __NAMESPACE__ . '\filter_photo_title', 10, 2 );
 
-// Adds user's recent submissions above upload form.
+// Adds user's pending submissions above upload form, and recent submissions after it.
 remove_filter( 'wporg_photos_pre_upload_form', [ 'WordPressdotorg\Photo_Directory\Moderation', 'output_list_of_pending_submissions_for_user' ] );
 remove_filter( 'wporg_photos_pre_upload_form', [ 'WordPressdotorg\Photo_Directory\Uploads', 'output_user_recent_submissions' ] );
 add_filter( 'wporg_photos_pre_upload_form', __NAMESPACE__ . '\output_list_of_pending_submissions_for_user', 9 );
-add_filter( 'wporg_photos_pre_upload_form', __NAMESPACE__ . '\output_user_recent_submissions', 10 );
+add_filter( 'the_content', __NAMESPACE__ . '\output_user_recent_submissions', 11 );
 
 add_action(
 	'init',
@@ -235,13 +235,21 @@ function filter_photo_title( $post_title, $post_id ) {
 }
 
 /**
- * Adds current user's most recent photo submissions above upload form.
+ * Adds current user's most recent photo submissions after the upload form.
  *
- * @param string $content Existing content before the upload form.
+ * @param string $content Page content, including the upload form.
  *
  * @return string
  */
 function output_user_recent_submissions( $content ) {
+	// Bail if the upload form isn't being shown.
+	if (
+		! is_page( Photo_Directory\Uploads::SUBMIT_PAGE_SLUG )
+		|| ! has_filter( 'the_content', [ 'WordPressdotorg\Photo_Directory\Uploads', 'insert_upload_form' ] )
+	) {
+		return $content;
+	}
+
 	// Bail if user does not have any published photos.
 	if ( ! Photo_Directory\User::count_published_photos( get_current_user_id() ) ) {
 		return $content;
@@ -256,13 +264,15 @@ function output_user_recent_submissions( $content ) {
 	);
 
 	$block_markup = <<<HTML
+<!-- wp:group {"className":"wporg-recent-submissions-section","layout":{"type":"default"}} -->
+<div class="wp-block-group wporg-recent-submissions-section">
 <!-- wp:heading -->
 <h2 class="wp-block-heading">$title</h2>
 <!-- /wp:heading -->
 
-<!-- wp:query {"queryId":0,"query":{"author":"$author","postType":"photo","perPage":"12"},"align":"wide","className":"wporg-recent-submissions","layout":{"type":"default"}} -->
-<div class="wp-block-query alignwide wporg-recent-submissions">
-	<!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"grid","columnCount":6}} -->
+<!-- wp:query {"queryId":0,"query":{"author":"$author","postType":"photo","perPage":"12"},"className":"wporg-recent-submissions","layout":{"type":"default"}} -->
+<div class="wp-block-query wporg-recent-submissions">
+	<!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"grid","columnCount":2}} -->
 		<!-- wp:wporg/link-wrapper {"className":"is-style-no-underline"} -->
 		<a class="wp-block-wporg-link-wrapper is-style-no-underline" href="">
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0"},"border":{"radius":"2px","style":"solid","width":"1px"}},"borderColor":"black-opacity-15"} -->
@@ -279,6 +289,8 @@ function output_user_recent_submissions( $content ) {
 <!-- wp:paragraph -->
 <p>$view_more</p>
 <!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
 HTML;
 
 	return $content . do_blocks( $block_markup );
