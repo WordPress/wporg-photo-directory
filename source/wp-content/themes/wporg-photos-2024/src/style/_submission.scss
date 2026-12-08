@@ -1,3 +1,23 @@
+/* Hide the pending submissions table until requested, using a link-styled toggle. */
+.wporg-submissions-pending__details {
+	> summary {
+		width: fit-content;
+		color: var(--wp--custom--link--color--text);
+		text-decoration: underline;
+
+		&:focus-visible {
+			outline: none;
+			border-radius: 2px;
+			box-shadow: 0 0 0 1.5px currentColor;
+		}
+	}
+
+	&:not([open]) .wporg-submissions-pending__hide,
+	&[open] .wporg-submissions-pending__show {
+		display: none;
+	}
+}
+
 .wp-block-table.wporg-submissions-pending__list {
 	thead {
 		border-bottom: none;
@@ -14,6 +34,33 @@
 
 	.is-inline-label {
 		display: none;
+	}
+
+	/* Let long file names wrap anywhere, since they often lack spaces. */
+	.wporg-submissions-pending__file {
+		overflow-wrap: anywhere;
+	}
+
+	/*
+	 * Size the file column to fit the file name, up to a cap, so the caption column gets as much
+	 * space as possible. The explicit width stops the table from squeezing the column narrower,
+	 * which wrapping anywhere would otherwise allow.
+	 */
+	@media (min-width: 601px) {
+		.wporg-submissions-pending__file {
+			display: block;
+			width: max-content;
+			max-width: 25ch;
+
+			@media (max-width: 889px) {
+				max-width: 15ch;
+			}
+		}
+
+		/* Keep dates on one line, so they don't break at the hyphens when space is tight. */
+		td:nth-child(2) {
+			white-space: nowrap;
+		}
 	}
 
 	@media (max-width: 600px) {
@@ -46,6 +93,64 @@
 	}
 }
 
+/* Show the upload form with the user's recent photos in a narrower column beside it. Everything else spans both columns. */
+.wporg-submit-page__content {
+	@media (min-width: 783px) {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		column-gap: var(--wp--preset--spacing--40);
+		align-items: start;
+
+		> * {
+			grid-column: 1 / -1;
+		}
+
+		> #wporg-photo-upload {
+			grid-column: 1;
+		}
+
+		> .wporg-recent-submissions-section {
+			grid-column: 2;
+		}
+
+		/* With no pending submissions above, the form has no top margin, so neither should the column beside it. */
+		> #wporg-photo-upload:first-child + .wporg-recent-submissions-section {
+			margin-top: 0;
+		}
+	}
+
+	> .wporg-recent-submissions-section {
+		margin-top: var(--wp--preset--spacing--40);
+	}
+}
+
+/* Line up the form and recent photos headings by removing the parent theme's heading margin and Frontend Uploader's heading padding. */
+:is(#wporg-photo-upload, .wporg-recent-submissions-section) h2 {
+	margin-top: 0;
+	padding-block: 0;
+}
+
+/* Two photos per row beside the form, and more per row once the recent photos move below it. */
+.wporg-recent-submissions {
+	--columns: 2;
+
+	@media (max-width: 782px) {
+		--columns: 4;
+	}
+
+	@media (max-width: 600px) {
+		--columns: 3;
+	}
+
+	@media (max-width: 450px) {
+		--columns: 2;
+	}
+
+	.wp-block-post-template.is-layout-grid {
+		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+	}
+}
+
 #wporg-photo-upload {
 	--wp--custom--form--border--width: 1px;
 	--wp--custom--form--border--color: var(--wp--preset--color--charcoal-5);
@@ -56,10 +161,6 @@
 
 	&:not(:first-child) {
 		margin-top: var(--wp--preset--spacing--40);
-	}
-
-	h2 {
-		margin-top: unset;
 	}
 
 	.ugc-inner-wrapper > * {

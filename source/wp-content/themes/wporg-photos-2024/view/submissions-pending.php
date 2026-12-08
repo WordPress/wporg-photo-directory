@@ -30,6 +30,13 @@ $details = array(
 <p><?php echo wp_kses_post( implode( ' ', $details ) ); ?></p>
 <!-- /wp:paragraph -->
 
+<!-- wp:details {"className":"wporg-submissions-pending__details"} -->
+<details class="wp-block-details wporg-submissions-pending__details">
+	<summary>
+		<span class="wporg-submissions-pending__show"><?php esc_html_e( 'Show submissions', 'wporg-photos' ); ?></span>
+		<span class="wporg-submissions-pending__hide"><?php esc_html_e( 'Hide submissions', 'wporg-photos' ); ?></span>
+	</summary>
+
 <!-- wp:table {"hasFixedLayout":false,"className":"wporg-submissions-pending__list","fontSize":"small"} -->
 <figure class="wp-block-table has-small-font-size wporg-submissions-pending__list">
 	<table>
@@ -50,7 +57,7 @@ $details = array(
 			<tr>
 				<td>
 					<span class="is-inline-label"><?php esc_html_e( 'File:', 'wporg-photos' ); ?></span>
-					<?php echo esc_html( $image_title ); ?>
+					<span class="wporg-submissions-pending__file"><?php echo esc_html( $image_title ); ?></span>
 				</td>
 				<td>
 					<span class="is-inline-label"><?php esc_html_e( 'Submission date:', 'wporg-photos' ); ?></span>
@@ -66,3 +73,5 @@ $details = array(
 	</table>
 </figure>
 <!-- /wp:table -->
+</details>
+<!-- /wp:details -->
