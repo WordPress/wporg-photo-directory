@@ -24,8 +24,6 @@ add_action( 'template_redirect', __NAMESPACE__ . '\redirect_filters_page' );
 add_filter( 'the_title', __NAMESPACE__ . '\filter_photo_title', 10, 2 );
 
 // Adds user's pending submissions above upload form, and recent submissions after it.
-remove_filter( 'wporg_photos_pre_upload_form', [ 'WordPressdotorg\Photo_Directory\Moderation', 'output_list_of_pending_submissions_for_user' ] );
-remove_filter( 'wporg_photos_pre_upload_form', [ 'WordPressdotorg\Photo_Directory\Uploads', 'output_user_recent_submissions' ] );
 add_filter( 'wporg_photos_pre_upload_form', __NAMESPACE__ . '\output_list_of_pending_submissions_for_user', 9 );
 add_filter( 'the_content', __NAMESPACE__ . '\output_user_recent_submissions', 11 );
 
