@@ -57,7 +57,7 @@ $details = array(
 			<tr>
 				<td>
 					<span class="is-inline-label"><?php esc_html_e( 'File:', 'wporg-photos' ); ?></span>
-					<?php echo esc_html( $image_title ); ?>
+					<span class="wporg-submissions-pending__file"><?php echo esc_html( $image_title ); ?></span>
 				</td>
 				<td>
 					<span class="is-inline-label"><?php esc_html_e( 'Submission date:', 'wporg-photos' ); ?></span>

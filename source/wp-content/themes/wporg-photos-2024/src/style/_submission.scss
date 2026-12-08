@@ -36,6 +36,33 @@
 		display: none;
 	}
 
+	/* Let long file names wrap anywhere, since they often lack spaces. */
+	.wporg-submissions-pending__file {
+		overflow-wrap: anywhere;
+	}
+
+	/*
+	 * Size the file column to fit the file name, up to a cap, so the caption column gets as much
+	 * space as possible. The explicit width stops the table from squeezing the column narrower,
+	 * which wrapping anywhere would otherwise allow.
+	 */
+	@media (min-width: 601px) {
+		.wporg-submissions-pending__file {
+			display: block;
+			width: max-content;
+			max-width: 25ch;
+
+			@media (max-width: 889px) {
+				max-width: 15ch;
+			}
+		}
+
+		/* Keep dates on one line, so they don't break at the hyphens when space is tight. */
+		td:nth-child(2) {
+			white-space: nowrap;
+		}
+	}
+
 	@media (max-width: 600px) {
 		thead {
 			display: none;
