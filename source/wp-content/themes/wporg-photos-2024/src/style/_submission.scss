@@ -32,8 +32,29 @@
 		padding-block: var(--wp--preset--spacing--10);
 	}
 
+	/* Keep short cells aligned with the start of long captions rather than floating mid-row. */
+	td {
+		vertical-align: top;
+	}
+
 	.is-inline-label {
 		display: none;
+	}
+
+	/* Retraction can't be undone, so style it as a secondary, destructive action. */
+	.retraction-link-container {
+		margin-top: calc(var(--wp--preset--spacing--10) / 2);
+		font-size: var(--wp--preset--font-size--extra-small);
+
+		a {
+			color: var(--wp--preset--color--pomegrade-1);
+			text-decoration: none;
+
+			&:hover,
+			&:focus-visible {
+				text-decoration: underline;
+			}
+		}
 	}
 
 	/* Let long file names wrap anywhere, since they often lack spaces. */
@@ -89,6 +110,17 @@
 		.is-inline-label {
 			display: initial;
 			font-weight: 700;
+		}
+
+		/* Cells are already labelled blocks here, so keep the link on the date's line. */
+		.retraction-link-container {
+			display: inline;
+			margin-top: 0;
+
+			&::before {
+				content: " · ";
+				color: var(--wp--preset--color--charcoal-4);
+			}
 		}
 	}
 }
