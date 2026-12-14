@@ -5,7 +5,7 @@
  * This is prepended to the submission form, and run through `do_blocks` to process the block markup.
  */
 
-use WordPressdotorg\Photo_Directory\{ Registrations, User };
+use WordPressdotorg\Photo_Directory\{ Registrations, Retraction, User };
 
 $max_pending_submissions = User::get_concurrent_submission_limit( $user_id );
 $details = array(
@@ -62,6 +62,7 @@ $details = array(
 				<td>
 					<span class="is-inline-label"><?php esc_html_e( 'Submission date:', 'wporg-photos' ); ?></span>
 					<?php echo esc_html( $image_date ); ?>
+					<div class="retraction-link-container"><?php echo Retraction::get_retract_link( $photo_post, $user_id ) ?></div>
 				</td>
 				<td>
 					<span class="is-inline-label"><?php esc_html_e( 'Caption:', 'wporg-photos' ); ?></span>
@@ -71,6 +72,7 @@ $details = array(
 		<?php endforeach; ?>
 		</tbody>
 	</table>
+	<?php echo Retraction::get_pending_submissions_guidance( $user_id ); ?>
 </figure>
 <!-- /wp:table -->
 </details>
