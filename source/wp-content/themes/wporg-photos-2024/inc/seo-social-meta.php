@@ -44,7 +44,10 @@ function set_document_title( $title ) {
 			}
 		} elseif ( is_author() ) {
 			/* translators: Author name */
-			$title['title'] = sprintf( __( 'WordPress photo by %s', 'wporg-photos' ), $title['title'] );
+			$title['title'] = sprintf( __( 'WordPress photos by %s', 'wporg-photos' ), $title['title'] );
+		} elseif ( get_favorites_user() ) {
+			/* translators: %s: User's display name. */
+			$title['title'] = sprintf( __( 'WordPress photos favorited by %s', 'wporg-photos' ), get_favorites_user()->display_name );
 		} elseif ( is_archive() ) {
 			$title['title'] = wp_strip_all_tags( get_the_archive_title() );
 		}
@@ -102,7 +105,11 @@ function add_social_meta_tags( $tags ) {
 			get_the_author()
 		);
 	} elseif ( get_favorites_user() ) {
-		// Default tags are okay, just update the image.
+		$tags['og:title'] = sprintf(
+			/* translators: %s: User's display name. */
+			__( 'WordPress photos favorited by %s', 'wporg-photos' ),
+			get_favorites_user()->display_name
+		);
 		$tags['og:image']        = esc_url( $default_image );
 		$tags['og:image:alt']    = $blog_title;
 	} elseif ( is_singular( get_photo_post_type() ) ) {
@@ -127,7 +134,7 @@ function add_social_meta_tags( $tags ) {
 			$tags['twitter:image:alt'] = $alt_text;
 		}
 	} elseif ( is_archive() ) {
-		$tags['og:title']     = get_the_archive_title();
+		$tags['og:title']     = wp_strip_all_tags( get_the_archive_title() );
 		$tags['og:image']     = esc_url( $default_image );
 		$tags['og:image:alt'] = $blog_title;
 	}
