@@ -25,6 +25,7 @@ add_filter( 'render_block_core/post-featured-image', __NAMESPACE__ . '\inject_im
 add_filter( 'render_block_core/post-featured-image', __NAMESPACE__ . '\inject_img_sizes', 10, 3 );
 add_filter( 'render_block_core/navigation-link', __NAMESPACE__ . '\inject_nav_download_attribute', 10, 2 );
 add_filter( 'render_block_core/site-title', __NAMESPACE__ . '\update_site_title' );
+add_filter( 'render_block_core/query-title', __NAMESPACE__ . '\update_empty_query_title', 10, 2 );
 add_filter( 'render_block_data', __NAMESPACE__ . '\avatar_set_favorites_user_id', 10, 2 );
 add_filter( 'render_block_data', __NAMESPACE__ . '\pattern_update_no_results', 10, 2 );
 
@@ -526,6 +527,30 @@ function update_site_title( $block_content ) {
 		__( 'Photos', 'wporg-photos' ),
 		$block_content
 	);
+}
+
+/**
+ * Prevent an empty heading when there is no archive or search title.
+ *
+ * The front page already has a heading in its header, so the empty one is removed.
+ * Subsequent pages (e.g. /page/2/) have no other heading, so it needs a value.
+ *
+ * @param string $block_content The block content.
+ * @param array  $block         The full block, including name and attributes.
+ *
+ * @return string The updated block.
+ */
+function update_empty_query_title( $block_content, $block ) {
+	$level = $block['attrs']['level'] ?? 1;
+	if ( 1 !== $level || '' !== trim( wp_strip_all_tags( $block_content ) ) ) {
+		return $block_content;
+	}
+
+	if ( ! is_paged() ) {
+		return '';
+	}
+
+	return str_replace( '</h1>', esc_html__( 'Photos', 'wporg-photos' ) . '</h1>', $block_content );
 }
 
 /**
