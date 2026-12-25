@@ -88,6 +88,11 @@ function pre_get_posts( $query ) {
 		$query->set( 'tax_query', $tax_query );
 	}
 
+	// The sort options are all strings, ignore anything else (e.g. `?orderby[]=date`).
+	if ( ! is_string( $query->get( 'orderby' ) ) ) {
+		$query->set( 'orderby', 'date' );
+	}
+
 	if ( str_ends_with( $query->get( 'orderby' ), '_desc' ) ) {
 		$orderby = str_replace( '_desc', '', $query->get( 'orderby' ) );
 		$query->set( 'orderby', $orderby );
@@ -161,6 +166,11 @@ function redirect_term_archives() {
 	foreach ( $query_vars as $qv => $path ) {
 		// Skip over any unset properties.
 		if ( ! isset( $wp_query->query[ $qv ] ) ) {
+			continue;
+		}
+
+		// Skip over an invalid search query, e.g. `?s[]=cat`.
+		if ( 's' === $qv && ! is_string( $wp_query->query[ $qv ] ) ) {
 			continue;
 		}
 

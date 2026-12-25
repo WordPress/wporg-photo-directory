@@ -278,7 +278,11 @@ function get_single_query_filter_options( $taxonomy, $label_args ) {
 	$label = $label_args['default'];
 
 	$selected = isset( $wp_query->query[ $taxonomy ] ) ? $wp_query->query[ $taxonomy ] : 'all';
-	if ( isset( $options[ $selected ] ) ) {
+	// Only one term can be selected, so use the first if there are multiple.
+	if ( is_array( $selected ) ) {
+		$selected = reset( $selected );
+	}
+	if ( is_string( $selected ) && isset( $options[ $selected ] ) ) {
 		$label = sprintf( $label_args['selected'], $options[ $selected ] );
 	}
 
