@@ -48,8 +48,6 @@ $details = array(
 		<tbody>
 		<?php
 		foreach ( $pending as $photo_post ) :
-			$image_id = get_post_thumbnail_id( $photo_post );
-			$image_url = get_the_post_thumbnail_url( $photo_post->ID, 'medium_large' );
 			$image_title = get_post_meta( $photo_post->ID, Registrations::get_meta_key( 'original_filename' ), true ) ?: __( '(unknown)', 'wporg-photos' );
 			$image_date = get_the_date( 'Y-m-d', $photo_post );
 			$image_caption = get_the_content( null, false, $photo_post ) ?: __( '(none provided)', 'wporg-photos' );
@@ -62,7 +60,7 @@ $details = array(
 				<td>
 					<span class="is-inline-label"><?php esc_html_e( 'Submission date:', 'wporg-photos' ); ?></span>
 					<?php echo esc_html( $image_date ); ?>
-					<div class="retraction-link-container"><?php echo Retraction::get_retract_link( $photo_post, $user_id ) ?></div>
+					<div class="retraction-link-container"><?php echo Retraction::get_retract_link( $photo_post, $user_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted markup from the plugin. ?></div>
 				</td>
 				<td>
 					<span class="is-inline-label"><?php esc_html_e( 'Caption:', 'wporg-photos' ); ?></span>
@@ -72,7 +70,7 @@ $details = array(
 		<?php endforeach; ?>
 		</tbody>
 	</table>
-	<?php echo Retraction::get_pending_submissions_guidance( $user_id ); ?>
+	<?php echo Retraction::get_pending_submissions_guidance( $user_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted markup from the plugin. ?>
 </figure>
 <!-- /wp:table -->
 </details>

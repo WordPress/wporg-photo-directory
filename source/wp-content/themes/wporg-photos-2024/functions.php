@@ -4,14 +4,14 @@ namespace WordPressdotorg\Theme\Photo_Directory_2024;
 
 use WordPressdotorg\Photo_Directory;
 
-require_once( __DIR__ . '/inc/helpers.php' );
-require_once( __DIR__ . '/inc/block-bindings.php' );
-require_once( __DIR__ . '/inc/block-config.php' );
-require_once( __DIR__ . '/inc/seo-social-meta.php' );
+require_once __DIR__ . '/inc/helpers.php';
+require_once __DIR__ . '/inc/block-bindings.php';
+require_once __DIR__ . '/inc/block-config.php';
+require_once __DIR__ . '/inc/seo-social-meta.php';
 
 // Block files
-require_once( __DIR__ . '/src/meta-list/index.php' );
-require_once( __DIR__ . '/src/photo-attribution/index.php' );
+require_once __DIR__ . '/src/meta-list/index.php';
+require_once __DIR__ . '/src/photo-attribution/index.php';
 
 // Actions & filters.
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
@@ -29,7 +29,7 @@ add_filter( 'the_content', __NAMESPACE__ . '\output_user_recent_submissions', 11
 
 add_action(
 	'init',
-	function() {
+	function () {
 		// Remove filters attached in the plugin.
 		remove_action( 'pre_get_posts', [ 'WordPressdotorg\Photo_Directory\Posts', 'offset_front_page_paginations' ], 11 );
 		remove_filter( 'the_posts', [ 'WordPressdotorg\Photo_Directory\Posts', 'fix_front_page_pagination_count' ], 10, 2 );
@@ -92,7 +92,7 @@ function pre_get_posts( $query ) {
 		$orderby = str_replace( '_desc', '', $query->get( 'orderby' ) );
 		$query->set( 'orderby', $orderby );
 		$query->set( 'order', 'desc' );
-	} else if ( str_ends_with( $query->get( 'orderby' ), '_asc' ) ) {
+	} elseif ( str_ends_with( $query->get( 'orderby' ), '_asc' ) ) {
 		$orderby = str_replace( '_asc', '', $query->get( 'orderby' ) );
 		$query->set( 'orderby', $orderby );
 		$query->set( 'order', 'asc' );
@@ -105,10 +105,10 @@ function pre_get_posts( $query ) {
  * A "paged" page is a subsequent page of the homepage, e.g. /page/2/.
  *
  * @param string[] $templates A list of template candidates, in descending order of priority.
+ *
+ * @return string[] Updated list of template candidates.
  */
 function override_template_hierarchy( $templates ) {
-	global $wp_query;
-
 	if ( is_paged() || is_search() || is_archive() ) {
 		array_unshift( $templates, 'index.html' );
 	}
