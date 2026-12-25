@@ -36,7 +36,7 @@ The codebase and development environment for the WordPress.org Photo Directory.
 	npm run setup:wp
 	```
 
-1. (optional) There may be times when you want to make changes to the Parent theme and test them with the Main them. To do that:
+1. (optional) There may be times when you want to make changes to the Parent theme and test them with the Main theme. To do that:
 	1. Clone the Parent repo and follow the setup instructions in its `readme.md` file.
 	1. Create a `.wp-env.override.json` file in this repo
 	1. Copy the `themes` section from `.wp-env.json` and paste it into the override file. You must copy the entire section for it to work, because it won't be merged with `.wp-env.json`.
@@ -47,7 +47,7 @@ The codebase and development environment for the WordPress.org Photo Directory.
 		"themes": [
 			"./source/wp-content/themes/wporg",
 			"./source/wp-content/themes/wporg-photos",
-			"./source/wp-content/themes/wporg-photos-2024"
+			"./source/wp-content/themes/wporg-photos-2024",
 			"../wporg-parent-2021/source/wp-content/themes/wporg-parent-2021"
 		]
 	}
@@ -71,12 +71,6 @@ These must be run in the project's root folder, _not_ in theme/plugin subfolders
 
 	```bash
 	npm run wp-env start
-	```
-
-* Refresh local WordPress content with a current copy from the staging site.
-
-	```bash
-	npm run setup:refresh
 	```
 
 * Reset WordPress to a clean install, and reconfigure. This will remove all local WordPress content!
