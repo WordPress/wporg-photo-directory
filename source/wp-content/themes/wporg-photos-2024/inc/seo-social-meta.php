@@ -76,6 +76,10 @@ function document_title_separator() {
 
 /**
  * Add meta tags for richer social media integrations.
+ *
+ * @param array $tags Meta tags, keyed by property name.
+ *
+ * @return array Updated meta tags.
  */
 function add_social_meta_tags( $tags ) {
 	$default_image = 'https://wordpress.org/files/2024/12/photos-ogimage.png';
@@ -137,6 +141,10 @@ function add_social_meta_tags( $tags ) {
 
 /**
  * Update the description meta value.
+ *
+ * @param array $tags Meta tags, keyed by name.
+ *
+ * @return array Updated meta tags.
  */
 function add_seo_meta_tags( $tags ) {
 	$tags['description'] = __( 'Choose from a growing collection of free, CC0-licensed photos to customize and enhance your WordPress website.', 'wporg-photos' );
