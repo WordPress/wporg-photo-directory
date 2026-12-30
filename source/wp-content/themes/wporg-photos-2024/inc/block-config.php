@@ -382,7 +382,7 @@ function inject_other_filters( $key, $block ) {
 	}
 
 	// Pass through search query.
-	if ( isset( $wp_query->query['s'] ) ) {
+	if ( isset( $wp_query->query['s'] ) && is_string( $wp_query->query['s'] ) ) {
 		printf( '<input type="hidden" name="s" value="%s" />', esc_attr( $wp_query->query['s'] ) );
 	}
 }

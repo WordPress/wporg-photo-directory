@@ -146,6 +146,11 @@ function redirect_term_archives() {
 		'photo_color' => 'color',
 	];
 
+	// Ignore an invalid search query, e.g. `?s[]=cat`, including when rendering filters.
+	if ( isset( $wp_query->query['s'] ) && ! is_string( $wp_query->query['s'] ) ) {
+		unset( $wp_query->query['s'] );
+	}
+
 	if ( isset( $wp_query->query['photo_category'] ) && 'all' === $wp_query->query['photo_category'] ) {
 		unset( $wp_query->query['photo_category'] );
 		// Ensure that the redirect happens even if no other value is set.
@@ -166,11 +171,6 @@ function redirect_term_archives() {
 	foreach ( $query_vars as $qv => $path ) {
 		// Skip over any unset properties.
 		if ( ! isset( $wp_query->query[ $qv ] ) ) {
-			continue;
-		}
-
-		// Skip over an invalid search query, e.g. `?s[]=cat`.
-		if ( 's' === $qv && ! is_string( $wp_query->query[ $qv ] ) ) {
 			continue;
 		}
 
