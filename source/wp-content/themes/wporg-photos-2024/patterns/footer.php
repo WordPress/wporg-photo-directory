@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: No results
+ * Title: Footer
  * Slug: wporg-photos-2024/footer
  * Inserter: no
  */

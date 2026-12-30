@@ -6,7 +6,7 @@
  * @package wporg
  */
 
- namespace WordPressdotorg\Theme\Photo_Directory_2024\Photo_Attribution_Block;
+namespace WordPressdotorg\Theme\Photo_Directory_2024\Photo_Attribution_Block;
 
 defined( 'WPINC' ) || die();
 

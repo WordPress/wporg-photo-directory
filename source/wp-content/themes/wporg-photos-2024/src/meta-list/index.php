@@ -87,7 +87,7 @@ function render( $attributes, $content, $block ) {
 	if ( isset( $attributes['meta'] ) ) {
 		$meta_fields = array_filter(
 			$meta_fields,
-			function( $field ) use ( $attributes ) {
+			function ( $field ) use ( $attributes ) {
 				return in_array( $field['key'], $attributes['meta'], true );
 			}
 		);
@@ -100,7 +100,15 @@ function render( $attributes, $content, $block ) {
 		if ( ! empty( $value ) ) {
 			// Only taxonomy values are markup; the post allow-list would grant the rest `data-*`.
 			$escaped_value = ( 'taxonomy' === $type )
-				? wp_kses( $value, array( 'a' => array( 'href' => true, 'rel' => true ) ) )
+				? wp_kses(
+					$value,
+					array(
+						'a' => array(
+							'href' => true,
+							'rel' => true,
+						),
+					)
+				)
 				: esc_html( $value );
 
 			$list_items[] = sprintf(
@@ -130,7 +138,7 @@ function render( $attributes, $content, $block ) {
  *
  * @param string $type    Type of value (taxonomy, meta, etc).
  * @param string $key     Name of meta information.
- * @param string $post_id ID of the post to look up.
+ * @param int    $post_id ID of the post to look up.
  *
  * @return string
  */

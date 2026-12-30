@@ -28,7 +28,7 @@ $html_content = sprintf(
 	esc_url( home_url( '/' ) )
 );
 $txt_content = sprintf(
-	/* translators: 1: Contributor's display name, 4: URL to photo's page. */
+	/* translators: 1: Contributor's display name, 2: URL to photo's page. */
 	__( 'CC0 licensed photo by %1$s from the WordPress Photo Directory: %2$s', 'wporg-photos' ),
 	esc_html( get_the_author_meta( 'display_name', $photo_post->post_author ) ),
 	esc_url( get_the_permalink( $photo_post->ID ) ),
@@ -98,7 +98,7 @@ $id_prefix = wp_unique_id( 'attr-' );
 	>
 		<?php echo $rtf_content; // phpcs:ignore ?>
 	</div>
-	<div 
+	<div
 		class="wporg-photo-attribution__tabpanel"
 		id="<?php echo esc_attr( $id_prefix . '-panel-html' ); ?>"
 		role="tabpanel"

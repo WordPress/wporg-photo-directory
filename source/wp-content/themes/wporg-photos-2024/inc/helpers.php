@@ -22,7 +22,7 @@ function get_photo_post_type() {
  * @param string $query_var Parameter name.
  * @param bool   $is_array  Whether the return value should be an array.
  *
- * @return array
+ * @return array|string Array of terms, or the unmodified query value if `$is_array` is false.
  */
 function get_query_terms( $query_var, $is_array = true ) {
 	global $wp_query;

@@ -43,6 +43,10 @@ function update_query_total_label( $label, $found_posts ) {
 
 /**
  * Set up the main navigation menu, used in the local navigation bar.
+ *
+ * @param array $menus Navigation menus, keyed by menu slug.
+ *
+ * @return array Updated list of menus.
  */
 function add_navigation_menu_main( $menus ) {
 	$menu = array();
@@ -85,6 +89,10 @@ function add_navigation_menu_main( $menus ) {
 
 /**
  * Set up the download menu, used on single photos for the download dropdown.
+ *
+ * @param array $menus Navigation menus, keyed by menu slug.
+ *
+ * @return array Updated list of menus.
  */
 function add_navigation_menu_download( $menus ) {
 	$menu = array();
@@ -150,6 +158,10 @@ function add_navigation_menu_download( $menus ) {
 
 /**
  * Set up the user menu, used on author archives & favorites pages.
+ *
+ * @param array $menus Navigation menus, keyed by menu slug.
+ *
+ * @return array Updated list of menus.
  */
 function add_navigation_menu_user( $menus ) {
 	$tab = '';
@@ -389,15 +401,15 @@ function inject_other_filters( $key, $block ) {
  * @param array $settings Array of settings for this filter.
  * @param int   $post_id  The current post ID.
  *
- * @return array|bool Settings array or false if not a theme.
+ * @return array Updated settings.
  */
 function get_favorite_settings( $settings, $post_id ) {
 	return array(
 		'is_favorite' => Favorites::is_favorited_photo( $post_id ),
-		'add_callback' => function( $_post_id ) {
+		'add_callback' => function ( $_post_id ) {
 			return Favorites::favorite_photo( $_post_id, get_current_user_id() );
 		},
-		'delete_callback' => function( $_post_id ) {
+		'delete_callback' => function ( $_post_id ) {
 			return Favorites::unfavorite_photo( $_post_id, get_current_user_id() );
 		},
 	);
@@ -516,9 +528,11 @@ function inject_nav_download_attribute( $block_content, $block ) {
 }
 
 /**
- * Update the archive title for all filter views.
+ * Replace the site name with "Photos" in the site title block.
  *
  * @param string $block_content The block content.
+ *
+ * @return string The updated block.
  */
 function update_site_title( $block_content ) {
 	return str_replace(
@@ -570,7 +584,7 @@ function pattern_update_no_results( $parsed_block ) {
 		} else {
 			$parsed_block['attrs']['slug'] = 'wporg-photos-2024/no-results-fav';
 		}
-	} else if ( is_author() ) {
+	} elseif ( is_author() ) {
 		if ( is_author( get_current_user_id() ) ) {
 			$parsed_block['attrs']['slug'] = 'wporg-photos-2024/no-results-author-mine';
 		} else {
