@@ -88,6 +88,11 @@ function pre_get_posts( $query ) {
 		$query->set( 'tax_query', $tax_query );
 	}
 
+	// The sort options are all strings, ignore anything else (e.g. `?orderby[]=date`).
+	if ( ! is_string( $query->get( 'orderby' ) ) ) {
+		$query->set( 'orderby', 'date' );
+	}
+
 	if ( str_ends_with( $query->get( 'orderby' ), '_desc' ) ) {
 		$orderby = str_replace( '_desc', '', $query->get( 'orderby' ) );
 		$query->set( 'orderby', $orderby );
@@ -140,6 +145,11 @@ function redirect_term_archives() {
 		'photo_orientation' => 'orientation',
 		'photo_color' => 'color',
 	];
+
+	// Ignore an invalid search query, e.g. `?s[]=cat`, including when rendering filters.
+	if ( isset( $wp_query->query['s'] ) && ! is_string( $wp_query->query['s'] ) ) {
+		unset( $wp_query->query['s'] );
+	}
 
 	if ( isset( $wp_query->query['photo_category'] ) && 'all' === $wp_query->query['photo_category'] ) {
 		unset( $wp_query->query['photo_category'] );
