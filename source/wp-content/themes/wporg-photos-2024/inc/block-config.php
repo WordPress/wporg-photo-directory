@@ -364,7 +364,7 @@ function get_sort_options( $options ) {
 function inject_other_filters( $key, $block ) {
 	global $wp_query;
 
-	$query_vars = [ 'photo_category', 'photo_color', 'photo_orientation', 'orderby' ];
+	$query_vars = [ 'photo_tag', 'photo_category', 'photo_color', 'photo_orientation', 'orderby' ];
 	foreach ( $query_vars as $query_var ) {
 		if ( ! isset( $wp_query->query[ $query_var ] ) ) {
 			continue;

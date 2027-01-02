@@ -131,6 +131,7 @@ function override_template_hierarchy( $templates ) {
  * Other combinations of queries are handled by this function, such as:
  *  - /?photo_color[]=black&photo_color[]=white -> /color/black+white/
  *  - /?photo_category=animals&photo_color[]=black -> /c/animals/?photo_color[]=black
+ *  - /?photo_tag=cat&photo_category=animals -> /t/cat/?photo_category=animals
  *  - /?s=cat -> /search/cat/
  *  - /?photo_category=animals&s=cat -> /s/cat/?photo_category=animals
  */
@@ -141,6 +142,7 @@ function redirect_term_archives() {
 	// Run through these variables in this order, the first one that is set will be used as the base URL.
 	$query_vars = [
 		's' => 'search',
+		'photo_tag' => 't',
 		'photo_category' => 'c',
 		'photo_orientation' => 'orientation',
 		'photo_color' => 'color',
@@ -163,8 +165,8 @@ function redirect_term_archives() {
 		$url = home_url();
 	}
 
-	// Return early if we're already on an author or browse page.
-	if ( ! empty( $wp->request ) ) {
+	// Return early if we're already on an author or browse page, or if this is a feed.
+	if ( ! empty( $wp->request ) || is_feed() ) {
 		return;
 	}
 
